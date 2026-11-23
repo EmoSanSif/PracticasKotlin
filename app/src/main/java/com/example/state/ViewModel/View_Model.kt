@@ -9,13 +9,10 @@ import kotlinx.coroutines.flow.update
 
 class CuentaDivididaViewModel : ViewModel() {
 
-    // 1. Estado privado mutable
     private val _uiState = MutableStateFlow(CuentaDivididaUiState())
 
-    // 2. Estado público de solo lectura para la Vista
     val uiState: StateFlow<CuentaDivididaUiState> = _uiState.asStateFlow()
 
-    // 3. Acciones de los controles de la interfaz
     fun actualizarMonto(nuevoMonto: String) {
         _uiState.update { it.copy(montoCuenta = nuevoMonto) }
     }

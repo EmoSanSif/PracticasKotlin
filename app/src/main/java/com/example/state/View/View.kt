@@ -40,12 +40,10 @@ import java.util.Locale
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    cuentaViewModel: CuentaDivididaViewModel = viewModel() // 1. Conectamos el ViewModel
+    cuentaViewModel: CuentaDivididaViewModel = viewModel()
 ) {
-    // 2. Observamos el estado (Model) expuesto por el ViewModel
     val uiState by cuentaViewModel.uiState.collectAsState()
 
-    // Función auxiliar puramente visual para formatear dinero en pantalla
     fun formatoMoneda(valor: Double): String = String.format(Locale.US, "$%,.2f", valor)
 
     Column(

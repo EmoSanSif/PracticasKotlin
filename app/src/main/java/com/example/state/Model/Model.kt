@@ -3,7 +3,6 @@ package com.example.state.Model
 import kotlin.math.ceil
 
 data class CuentaDivididaUiState(
-    // 1. Datos ingresados por el usuario
     val montoCuenta: String = "",
     val propinaSeleccionada: Int = 10, // 10, 15, 20 o -1 para "Otro"
     val propinaPersonalizada: Float = 0f,
@@ -11,14 +10,12 @@ data class CuentaDivididaUiState(
     val redondearArriba: Boolean = true,
     val opcionesPropina: List<Int> = listOf(10, 15, 20, -1)
 ) {
-    // 2. Validación y conversión segura del monto
     val montoSeguro: Double
         get() = montoCuenta.toDoubleOrNull() ?: 0.0
 
     val esMontoInvalido: Boolean
         get() = montoCuenta.isNotEmpty() && montoCuenta.toDoubleOrNull() == null
 
-    // 3. Cálculos de propina y totales
     val esPropinaPersonalizada: Boolean
         get() = propinaSeleccionada == -1
 
@@ -31,7 +28,6 @@ data class CuentaDivididaUiState(
     val totalConPropina: Double
         get() = montoSeguro + montoPropina
 
-    // 4. Cálculo por persona y redondeo
     val montoPersonaCrudo: Double
         get() = if (numeroPersonas > 0) totalConPropina / numeroPersonas else 0.0
 
@@ -41,7 +37,6 @@ data class CuentaDivididaUiState(
     val sobranteRedondeo: Double
         get() = (montoPersonaFinal * numeroPersonas) - totalConPropina
 
-    // 5. Reglas de límites del stepper (1 a 20)
     val puedeRestarPersona: Boolean
         get() = numeroPersonas > 1
 
