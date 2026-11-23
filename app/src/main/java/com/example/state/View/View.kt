@@ -45,18 +45,14 @@ import com.example.state.ViewModel.LoginViewModel
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    loginViewModel: LoginViewModel = viewModel() // 1. Conectamos el ViewModel
+    loginViewModel: LoginViewModel = viewModel()
 ) {
-    // 2. Observamos el estado (Model) expuesto por el ViewModel
     val uiState by loginViewModel.uiState.collectAsState()
 
-    // 3. Único estado local en la View: visibilidad visual de la contraseña
     var passwordVisible by remember { mutableStateOf(false) }
 
     if (!uiState.isSesionIniciada) {
-        // ==========================================
         // PANTALLA 1: INICIO DE SESIÓN
-        // ==========================================
         Column(
             modifier = modifier
                 .fillMaxSize()
@@ -165,9 +161,7 @@ fun InicioScreen(
             )
         }
     } else {
-        // ==========================================
         // PANTALLA 2: BIENVENIDA
-        // ==========================================
         Column(
             modifier = modifier
                 .fillMaxSize()
