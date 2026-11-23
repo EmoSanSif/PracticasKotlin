@@ -50,9 +50,8 @@ import com.example.state.ViewModel.LecturaViewModel
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    lecturaViewModel: LecturaViewModel = viewModel() // 1. Conectamos el ViewModel
+    lecturaViewModel: LecturaViewModel = viewModel()
 ) {
-    // 2. Observamos el estado (Model) expuesto por el ViewModel
     val uiState by lecturaViewModel.uiState.collectAsState()
 
     Scaffold(
@@ -60,7 +59,7 @@ fun InicioScreen(
             TopAppBar(
                 title = { Text("Ajustes de lectura") },
                 navigationIcon = {
-                    IconButton(onClick = { /* Acción de volver */ }) {
+                    IconButton(onClick = {  }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Volver")
                     }
                 }
@@ -75,7 +74,6 @@ fun InicioScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
 
-            // --- SECCIÓN: Tamaño de letra ---
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -103,7 +101,6 @@ fun InicioScreen(
                 }
             }
 
-            // --- SECCIÓN: Interlineado ---
             Column {
                 Text("Interlineado", fontWeight = FontWeight.Medium, modifier = Modifier.padding(bottom = 8.dp))
                 Row(
@@ -124,7 +121,6 @@ fun InicioScreen(
                 }
             }
 
-            // --- SECCIÓN: Modo oscuro ---
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -137,7 +133,6 @@ fun InicioScreen(
                 )
             }
 
-            // --- SECCIÓN: Fuente ---
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -166,10 +161,8 @@ fun InicioScreen(
 
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
 
-            // --- SECCIÓN: VISTA PREVIA ---
             Text("VISTA PREVIA", fontSize = 12.sp, color = Color.Gray, fontWeight = FontWeight.Bold)
 
-            // Lógica puramente visual derivada del estado
             val bgColor = if (uiState.isDarkMode) Color(0xFF1E1E1E) else Color(0xFFF5F5F5)
             val textColor = if (uiState.isDarkMode) Color.White else Color.Black
             val fontFamily = if (uiState.isSerif) FontFamily.Serif else FontFamily.SansSerif
@@ -193,7 +186,6 @@ fun InicioScreen(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // --- BOTÓN RESTABLECER ---
             OutlinedButton(
                 onClick = { lecturaViewModel.restablecerValores() },
                 modifier = Modifier

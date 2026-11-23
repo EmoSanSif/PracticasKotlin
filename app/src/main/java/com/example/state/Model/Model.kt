@@ -8,7 +8,6 @@ data class LecturaUiState(
     val isDarkMode: Boolean = false,
     val isSerif: Boolean = false
 ) {
-    // Propiedades calculadas (lógica pura, sin cosas visuales como Color o FontFamily)
     val fontSizeEntero: Int
         get() = fontSize.roundToInt()
 
