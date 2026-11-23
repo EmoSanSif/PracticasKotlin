@@ -51,9 +51,8 @@ import java.util.Locale
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    resenaViewModel: ResenaViewModel = viewModel() // 1. Conectamos el ViewModel
+    resenaViewModel: ResenaViewModel = viewModel()
 ) {
-    // 2. Observamos el estado (Model) expuesto por el ViewModel
     val uiState by resenaViewModel.uiState.collectAsState()
 
     Scaffold(
@@ -69,9 +68,7 @@ fun InicioScreen(
         }
     ) { innerPadding ->
         if (!uiState.isPublicado) {
-            // ==========================================
-            // PANTALLA 1: FORMULARIO DE RESEÑA
-            // ==========================================
+
             Column(
                 modifier = modifier
                     .fillMaxSize()
@@ -187,9 +184,7 @@ fun InicioScreen(
                 Spacer(modifier = Modifier.height(24.dp))
             }
         } else {
-            // ==========================================
-            // PANTALLA 2: RESUMEN DE LA RESEÑA
-            // ==========================================
+
             Column(
                 modifier = modifier
                     .fillMaxSize()
@@ -245,9 +240,6 @@ fun InicioScreen(
     }
 }
 
-// ==========================================
-// COMPONENTE REUTILIZABLE: RATING BAR
-// ==========================================
 @Composable
 fun RatingCategoria(
     nombre: String,

@@ -9,13 +9,10 @@ import kotlinx.coroutines.flow.update
 
 class ResenaViewModel : ViewModel() {
 
-    // 1. Estado privado mutable
     private val _uiState = MutableStateFlow(ResenaUiState())
 
-    // 2. Estado público de solo lectura para la Vista
     val uiState: StateFlow<ResenaUiState> = _uiState.asStateFlow()
 
-    // 3. Eventos de calificación por categoría
     fun calificarComida(estrellas: Int) {
         _uiState.update { it.copy(califComida = estrellas) }
     }
@@ -28,7 +25,6 @@ class ResenaViewModel : ViewModel() {
         _uiState.update { it.copy(califAmbiente = estrellas) }
     }
 
-    // 4. Actualización de comentario respetando el límite máximo (200 caracteres)
     fun actualizarComentario(nuevoTexto: String) {
         _uiState.update { estadoActual ->
             if (nuevoTexto.length <= estadoActual.maxCaracteres) {
@@ -39,7 +35,6 @@ class ResenaViewModel : ViewModel() {
         }
     }
 
-    // 5. Selección múltiple de etiquetas (Set)
     fun alternarEtiqueta(etiqueta: String) {
         _uiState.update { estadoActual ->
             val nuevasEtiquetas = if (estadoActual.etiquetasSeleccionadas.contains(etiqueta)) {
@@ -51,7 +46,6 @@ class ResenaViewModel : ViewModel() {
         }
     }
 
-    // 6. Publicar y reiniciar reseña
     fun publicarResena() {
         _uiState.update { estadoActual ->
             if (estadoActual.botonPublicarHabilitado) {
@@ -63,6 +57,6 @@ class ResenaViewModel : ViewModel() {
     }
 
     fun escribirOtraResena() {
-        _uiState.value = ResenaUiState() // Reinicia todo a los valores iniciales
+        _uiState.value = ResenaUiState()
     }
 }
