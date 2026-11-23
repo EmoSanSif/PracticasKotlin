@@ -10,13 +10,10 @@ import kotlinx.coroutines.flow.update
 
 class TareasViewModel : ViewModel() {
 
-    // 1. Estado privado mutable
     private val _uiState = MutableStateFlow(TareasUiState())
 
-    // 2. Estado público de solo lectura para la Vista
     val uiState: StateFlow<TareasUiState> = _uiState.asStateFlow()
 
-    // 3. Eventos de entrada y selección
     fun actualizarTextoTarea(nuevoTexto: String) {
         _uiState.update { it.copy(textoNuevaTarea = nuevoTexto) }
     }
@@ -29,7 +26,6 @@ class TareasViewModel : ViewModel() {
         _uiState.update { it.copy(filtroActivo = nuevoFiltro) }
     }
 
-    // 4. Acciones CRUD sobre la lista de tareas
     fun agregarTarea() {
         _uiState.update { estadoActual ->
             if (estadoActual.puedeAgregarTarea) {
@@ -68,7 +64,6 @@ class TareasViewModel : ViewModel() {
         }
     }
 
-    // 5. Control del AlertDialog de confirmación
     fun abrirDialogoBorrar() {
         _uiState.update { it.copy(mostrarDialogoBorrar = true) }
     }

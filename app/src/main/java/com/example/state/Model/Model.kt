@@ -2,7 +2,6 @@ package com.example.state.Model
 
 import java.util.UUID
 
-// 1. Modelo de cada tarea (inmutable para que funcione bien con StateFlow)
 data class Tarea(
     val id: String = UUID.randomUUID().toString(),
     val nombre: String,
@@ -10,7 +9,6 @@ data class Tarea(
     val completada: Boolean = false
 )
 
-// 2. Estado completo de la pantalla
 data class TareasUiState(
     val textoNuevaTarea: String = "",
     val prioridadSeleccionada: String = "Alta",
@@ -23,7 +21,6 @@ data class TareasUiState(
     val opcionesPrioridad: List<String> = listOf("Alta", "Media", "Baja"),
     val opcionesFiltro: List<String> = listOf("Todas", "Pendientes", "Hechas")
 ) {
-    // 3. Propiedades derivadas (Cálculos y filtros puros)
     val tareasFiltradas: List<Tarea>
         get() = when (filtroActivo) {
             "Pendientes" -> listaTareas.filter { !it.completada }

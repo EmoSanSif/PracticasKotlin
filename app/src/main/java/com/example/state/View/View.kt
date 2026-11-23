@@ -49,9 +49,8 @@ import com.example.state.ViewModel.TareasViewModel
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    tareasViewModel: TareasViewModel = viewModel() // 1. Conectamos el ViewModel
+    tareasViewModel: TareasViewModel = viewModel()
 ) {
-    // 2. Observamos el estado (Model) expuesto por el ViewModel
     val uiState by tareasViewModel.uiState.collectAsState()
 
     Column(
@@ -145,7 +144,7 @@ fun InicioScreen(
         ) {
             items(
                 items = uiState.tareasFiltradas,
-                key = { it.id } // Ayuda a Compose a animar y actualizar cada fila por su ID
+                key = { it.id }
             ) { tarea ->
                 RowTarea(
                     tarea = tarea,
