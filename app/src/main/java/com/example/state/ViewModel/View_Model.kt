@@ -9,13 +9,10 @@ import kotlinx.coroutines.flow.update
 
 class InscripcionViewModel : ViewModel() {
 
-    // 1. Estado privado mutable
     private val _uiState = MutableStateFlow(InscripcionUiState())
 
-    // 2. Estado público de solo lectura para la Vista
     val uiState: StateFlow<InscripcionUiState> = _uiState.asStateFlow()
 
-    // 3. Eventos de actualización de campos
     fun actualizarNombre(nuevoNombre: String) {
         _uiState.update { it.copy(nombre = nuevoNombre) }
     }
@@ -36,10 +33,8 @@ class InscripcionViewModel : ViewModel() {
         _uiState.update { it.copy(privacidadAceptada = aceptada) }
     }
 
-    // 4. Acciones de flujo (Botones)
     fun intentarInscripcion() {
         _uiState.update { estadoActual ->
-            // Activamos intentoEnvio para que se muestren los errores si hay campos inválidos
             val puedeAvanzar = estadoActual.formularioValido
             estadoActual.copy(
                 intentoEnvio = true,

@@ -46,18 +46,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    inscripcionViewModel: InscripcionViewModel = viewModel() // 1. Conectamos el ViewModel
+    inscripcionViewModel: InscripcionViewModel = viewModel()
 ) {
-    // 2. Observamos el estado del formulario y validaciones (Model)
     val uiState by inscripcionViewModel.uiState.collectAsState()
 
-    // 3. Único estado local permitido: control visual de si el menú desplegable está abierto
     var dropdownExpandido by remember { mutableStateOf(false) }
 
     if (!uiState.pantallaConfirmacion) {
-        // ==========================================
-        // PANTALLA 1: FORMULARIO
-        // ==========================================
+
         Column(
             modifier = modifier
                 .fillMaxSize()
@@ -171,9 +167,7 @@ fun InicioScreen(
             }
         }
     } else {
-        // ==========================================
-        // PANTALLA 2: CONFIRMACIÓN
-        // ==========================================
+
         Column(
             modifier = modifier
                 .fillMaxSize()
