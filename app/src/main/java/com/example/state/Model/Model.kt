@@ -1,6 +1,5 @@
 package com.example.state.Model
 
-// 1. Estructuras base del dominio
 data class Pregunta(
     val enunciado: String,
     val opciones: List<String>,
@@ -10,7 +9,6 @@ data class Pregunta(
 
 enum class PantallaQuiz { INICIO, JUEGO, RESULTADOS }
 
-// 2. Estado completo de la aplicación de Quiz
 data class QuizUiState(
     val pantallaActual: PantallaQuiz = PantallaQuiz.INICIO,
     val nombreJugador: String = "",
@@ -51,7 +49,6 @@ data class QuizUiState(
     val opcionSeleccionada: Int = -1,
     val isConfirmado: Boolean = false
 ) {
-    // 3. Propiedades derivadas (Reglas de negocio puras)
     val isNombreValido: Boolean
         get() = nombreJugador.trim().length >= 2
 

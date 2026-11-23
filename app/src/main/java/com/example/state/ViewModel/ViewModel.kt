@@ -10,13 +10,10 @@ import kotlinx.coroutines.flow.update
 
 class QuizViewModel : ViewModel() {
 
-    // 1. Estado privado mutable
     private val _uiState = MutableStateFlow(QuizUiState())
 
-    // 2. Estado público de solo lectura para la Vista
     val uiState: StateFlow<QuizUiState> = _uiState.asStateFlow()
 
-    // 3. Pantalla de Inicio
     fun actualizarNombre(nuevoNombre: String) {
         _uiState.update { it.copy(nombreJugador = nuevoNombre) }
     }
@@ -37,7 +34,6 @@ class QuizViewModel : ViewModel() {
         }
     }
 
-    // 4. Pantalla de Pregunta (Flujo pedagógico en 2 pasos)
     fun seleccionarOpcion(indice: Int) {
         _uiState.update { estadoActual ->
             // Solo permite cambiar la selección si aún no ha confirmado
@@ -85,7 +81,6 @@ class QuizViewModel : ViewModel() {
         }
     }
 
-    // 5. Pantalla de Resultados
     fun reintentar() {
         _uiState.update { estadoActual ->
             // Conserva nombreJugador, pero reinicia puntaje, índice y estados de pregunta

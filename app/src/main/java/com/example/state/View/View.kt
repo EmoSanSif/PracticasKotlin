@@ -49,7 +49,6 @@ fun InicioScreen(
     modifier: Modifier = Modifier,
     quizViewModel: QuizViewModel = viewModel() // 1. Conectamos el ViewModel
 ) {
-    // 2. Observamos el estado global expuesto por el ViewModel
     val uiState by quizViewModel.uiState.collectAsState()
 
     when (uiState.pantallaActual) {
@@ -85,9 +84,6 @@ fun InicioScreen(
     }
 }
 
-// ==========================================
-// PANTALLA 1: INICIO (100% Stateless)
-// ==========================================
 @Composable
 fun PantallaInicio(
     nombre: String,
@@ -131,9 +127,7 @@ fun PantallaInicio(
     }
 }
 
-// ==========================================
-// PANTALLA 2: PREGUNTA (100% Stateless)
-// ==========================================
+
 @Composable
 fun PantallaPregunta(
     uiState: QuizUiState,
@@ -295,9 +289,6 @@ fun PantallaPregunta(
     }
 }
 
-// ==========================================
-// PANTALLA 3: RESULTADOS (100% Stateless)
-// ==========================================
 @Composable
 fun PantallaResultados(
     nombre: String,
