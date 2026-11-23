@@ -9,13 +9,10 @@ import kotlinx.coroutines.flow.update
 
 class BibliotecaViewModel : ViewModel() {
 
-    // 1. Estado privado (solo el ViewModel puede modificarlo)
     private val _uiState = MutableStateFlow(BibliotecaUiState())
 
-    // 2. Estado público de solo lectura (la Vista lo observa)
     val uiState: StateFlow<BibliotecaUiState> = _uiState.asStateFlow()
 
-    // 3. Acciones que antes estaban en los onClick de los botones
     fun registrarEntrada() {
         _uiState.update { estadoActual ->
             if (estadoActual.puedeEntrar) {

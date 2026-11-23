@@ -41,10 +41,8 @@ fun InicioScreen(
     modifier: Modifier = Modifier,
     bibliotecaViewModel: BibliotecaViewModel = viewModel() // 1. Conectamos el ViewModel
 ) {
-    // 2. Observamos el estado (Model) expuesto por el ViewModel
     val uiState by bibliotecaViewModel.uiState.collectAsState()
 
-    // 3. Lógica puramente visual (colores según el porcentaje)
     val colorIndicador = when {
         uiState.porcentajeTexto < 70 -> Color(0xFF2E7D32)
         uiState.porcentajeTexto < 100 -> Color(0xFFF57F17)
@@ -78,7 +76,6 @@ fun InicioScreen(
             textAlign = TextAlign.End
         )
 
-        // Tarjeta principal de aforo
         Card(
             colors = CardDefaults.cardColors(containerColor = colorFondoTarjeta),
             shape = RoundedCornerShape(24.dp),

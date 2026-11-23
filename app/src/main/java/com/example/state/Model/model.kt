@@ -6,7 +6,6 @@ data class BibliotecaUiState(
     val visitasDelDia: Int = 0,
     val capacidadMaxima: Int = 50
 ) {
-    // Propiedades calculadas (lógica pura de datos, sin UI)
     val porcentajeOcupacion: Float
         get() = if (capacidadMaxima > 0) personasActuales.toFloat() / capacidadMaxima else 0f
 
