@@ -54,16 +54,14 @@ import java.util.Locale
 @Composable
 fun InicioScreen(
     modifier: Modifier = Modifier,
-    presupuestoViewModel: PresupuestoViewModel = viewModel() // 1. Conectamos el ViewModel
+    presupuestoViewModel: PresupuestoViewModel = viewModel()
 ) {
-    // 2. Observamos el estado global expuesto por el ViewModel
     val uiState by presupuestoViewModel.uiState.collectAsState()
 
-    // Colores dinámicos para la barra de progreso según el porcentaje usado
     val colorIndicador = when {
-        uiState.presupuestoExcedido -> Color(0xFFD32F2F) // Rojo (Excedido >= 100%)
-        uiState.mostrarAlerta80 -> Color(0xFFF57F17)     // Amarillo alerta (>= 80%)
-        else -> Color(0xFFFBC02D)                        // Amarillo estándar
+        uiState.presupuestoExcedido -> Color(0xFFD32F2F)
+        uiState.mostrarAlerta80 -> Color(0xFFF57F17)
+        else -> Color(0xFFFBC02D)
     }
 
     // Formateador de moneda puramente visual
@@ -166,7 +164,6 @@ fun InicioScreen(
             }
         }
 
-        // 3. Formulario de Nuevo Gasto (Componente Aislado con Estado Local)
         Text("Nuevo gasto", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
         FormularioGasto(
             categorias = uiState.categoriasDisponibles,
@@ -175,7 +172,6 @@ fun InicioScreen(
             }
         )
 
-        // 4. Lista de Gastos Recientes
         Text("Gastos recientes", fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
         if (uiState.listaGastos.isEmpty()) {
             Text("No hay gastos registrados", color = Color.Gray, fontSize = 14.sp)
@@ -290,9 +286,7 @@ fun FormularioGasto(
         Button(
             onClick = {
                 if (isFormularioValido) {
-                    // 1. Entregamos el gasto terminado al ViewModel
                     onAgregar(Gasto(concepto = concepto.trim(), monto = montoNumerico!!, categoria = categoria))
-                    // 2. Limpiamos el formulario local
                     concepto = ""
                     montoText = ""
                     categoria = categorias.firstOrNull() ?: "Comida"
